@@ -1,0 +1,19 @@
+MODULE main
+VAR
+  state : {S1, S2, S3};
+
+ASSIGN
+  init(state) := S1;
+  next(state) := case
+    state = S1 : S2;
+    state = S2 : S3;
+    state = S3 : S1;
+  esac;
+
+DEFINE
+  red := state = S3;
+  orange := state = S2;
+  green := state = S1;
+
+SPEC AG (green -> AF red)
+SPEC EF green

@@ -1,0 +1,20 @@
+MODULE main
+VAR
+  state : {Locked, Unlocked, Alarm};
+
+ASSIGN
+  init(state) := Locked;
+  next(state) := case
+    state = Locked : {Unlocked, Alarm};
+    state = Unlocked : Locked;
+    state = Alarm : Locked;
+  esac;
+
+DEFINE
+  alarm := state = Alarm;
+  unlocked := state = Unlocked;
+  locked := state = Locked;
+
+SPEC AG (unlocked -> AX locked)
+SPEC EF alarm
+SPEC AG (!alarm -> AX (locked | unlocked))

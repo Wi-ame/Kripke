@@ -1,0 +1,21 @@
+{
+  "states": ["S1", "S2", "S3"],
+  "initial_state": "S1",
+
+  "transitions": {
+    "S1": ["S2"],
+    "S2": ["S3"],
+    "S3": ["S1"]
+  },
+
+  "labels": {
+    "S1": ["green"],
+    "S2": ["orange"],
+    "S3": ["red"]
+  },
+
+  "ctl_properties": [
+    "AG (green -> AF red)",
+    "EF green"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "states": ["Locked", "Unlocked", "Alarm"],
+  "initial_state": "Locked",
+
+  "transitions": {
+    "Locked": ["Unlocked", "Alarm"],
+    "Unlocked": ["Locked"],
+    "Alarm": ["Locked"]
+  },
+
+  "labels": {
+    "Locked": ["locked"],
+    "Unlocked": ["unlocked"],
+    "Alarm": ["alarm"]
+  },
+
+  "ctl_properties": [
+    "AG (unlocked -> AX locked)",
+    "EF alarm",
+    "AG (!alarm -> AX (locked | unlocked))"
+  ]
+}

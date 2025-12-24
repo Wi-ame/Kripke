@@ -1,0 +1,23 @@
+MODULE main
+VAR
+  state : {Idle, Printing, Completed, Error};
+
+ASSIGN
+  init(state) := Idle;
+  next(state) := case
+    state = Idle : {Printing, Error};
+    state = Printing : {Completed, Error};
+    state = Completed : Idle;
+    state = Error : Idle;
+  esac;
+
+DEFINE
+  idle := state = Idle;
+  completed := state = Completed;
+  error := state = Error;
+  printing := state = Printing;
+
+SPEC AG (printing -> AF completed)
+SPEC EF error
+SPEC AG (idle -> EX (printing | error))
+SPEC AG (!error -> AF completed)

@@ -1,0 +1,25 @@
+{
+  "states": ["Idle", "Printing", "Completed", "Error"],
+  "initial_state": "Idle",
+
+  "transitions": {
+    "Idle": ["Printing", "Error"],
+    "Printing": ["Completed", "Error"],
+    "Completed": ["Idle"],
+    "Error": ["Idle"]
+  },
+
+  "labels": {
+    "Idle": ["idle"],
+    "Printing": ["printing"],
+    "Completed": ["completed"],
+    "Error": ["error"]
+  },
+
+  "ctl_properties": [
+    "AG (printing -> AF completed)",
+    "EF error",
+    "AG (idle -> EX (printing | error))",
+    "AG (!error -> AF completed)"
+  ]
+}
